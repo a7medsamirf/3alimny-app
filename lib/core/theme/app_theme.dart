@@ -1,127 +1,154 @@
 import 'package:material_ui/material_ui.dart';
 
-/// ألوان التطبيق الأساسية.
+/// ألوان التصميم v2 — نفس بالِت علّمني (نفس القيم في نسخة الويب).
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFF6C63FF);
-  static const Color secondary = Color(0xFFFFB020);
-  static const Color background = Color(0xFFF6F4FF);
-  static const Color surface = Colors.white;
-  static const Color textPrimary = Color(0xFF2B2A44);
-  static const Color textSecondary = Color(0xFF6B6A87);
-  static const Color success = Color(0xFF2BB673);
-  static const Color danger = Color(0xFFE4572E);
+  static const Color cream = Color(0xFFFBF7EC);
+  static const Color paper = Colors.white;
+  static const Color ink = Color(0xFF14224A);
+  static const Color night = Color(0xFF111A38);
+  static const Color inkShadow = Color(0xFF0E1730);
+
+  static const Color sun = Color(0xFFFFD233);
+  static const Color bubble = Color(0xFFFF6B6B);
+  static const Color aqua = Color(0xFF3E6FC4);
+  static const Color leaf = Color(0xFF17A97C);
+  static const Color tangerine = Color(0xFFFF9E3D);
+  static const Color grape = Color(0xFFB4A4EE);
+
+  /// ألوان كروت الحروف: ٧ ألوان بتلف على الحروف.
+  static const List<Color> letterPalette = <Color>[
+    Color(0xFFE8503F),
+    Color(0xFFF08A1E),
+    Color(0xFF12B5B0),
+    Color(0xFF3E6FC4),
+    Color(0xFF8B5CF6),
+    Color(0xFFEE6FA5),
+    Color(0xFF14A06F),
+  ];
+
+  /// لون كارت الحرف بحسب ترتيبه.
+  static Color letterTint(int index) =>
+      letterPalette[index % letterPalette.length];
 }
 
-/// ثيم التطبيق.
-///
-/// التصميم موجّه للأطفال: زوايا دائرية كبيرة، أزرار عريضة سهلة اللمس،
-/// وتباين عالٍ للنصوص. يعمل الثيم نفسه على الهاتف والتابلت وويندوز،
-/// والتجاوب يُعالج في الشاشات نفسها (راجع [ResponsiveLayout]).
+/// الظلال الحادة (hard shadows) اللي بتميّز لغة التصميم.
+class AppShadows {
+  AppShadows._();
+
+  static const List<BoxShadow> hard = <BoxShadow>[
+    BoxShadow(color: AppColors.inkShadow, offset: Offset(4, 4)),
+  ];
+  static const List<BoxShadow> hardSm = <BoxShadow>[
+    BoxShadow(color: AppColors.inkShadow, offset: Offset(2, 2)),
+  ];
+  static const List<BoxShadow> hardLg = <BoxShadow>[
+    BoxShadow(color: AppColors.inkShadow, offset: Offset(7, 7)),
+  ];
+  static const List<BoxShadow> none = <BoxShadow>[];
+}
+
+/// ثيم التطبيق: خط عربي مضمّن، حدود سميكة، وظلال حادة.
 class AppTheme {
   AppTheme._();
 
-  /// ثيم فاتح افتراضي.
+  static const String fontFamily = 'AppUI';
+
   static ThemeData light() {
     final ColorScheme scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
+      seedColor: AppColors.bubble,
       brightness: Brightness.light,
     ).copyWith(
-      secondary: AppColors.secondary,
-      surface: AppColors.surface,
+      primary: AppColors.bubble,
+      secondary: AppColors.sun,
+      surface: AppColors.paper,
+      onSurface: AppColors.ink,
     );
 
-    final TextTheme textTheme = const TextTheme(
+    const TextTheme textTheme = TextTheme(
       displaySmall: TextStyle(
-        fontSize: 34,
-        fontWeight: FontWeight.w800,
-        color: AppColors.textPrimary,
-        height: 1.25,
+        fontSize: 26,
+        fontWeight: FontWeight.w900,
+        color: AppColors.ink,
+        height: 1.3,
       ),
       headlineMedium: TextStyle(
-        fontSize: 26,
-        fontWeight: FontWeight.w800,
-        color: AppColors.textPrimary,
+        fontSize: 20,
+        fontWeight: FontWeight.w900,
+        color: AppColors.ink,
         height: 1.3,
       ),
       titleLarge: TextStyle(
-        fontSize: 21,
-        fontWeight: FontWeight.w700,
-        color: AppColors.textPrimary,
+        fontSize: 17,
+        fontWeight: FontWeight.w900,
+        color: AppColors.ink,
       ),
       titleMedium: TextStyle(
-        fontSize: 17,
-        fontWeight: FontWeight.w600,
-        color: AppColors.textPrimary,
+        fontSize: 15,
+        fontWeight: FontWeight.w800,
+        color: AppColors.ink,
       ),
       bodyLarge: TextStyle(
-        fontSize: 17,
-        color: AppColors.textPrimary,
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+        color: AppColors.ink,
         height: 1.5,
       ),
       bodyMedium: TextStyle(
-        fontSize: 15,
-        color: AppColors.textSecondary,
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        color: Color(0xFF6B6A87),
         height: 1.5,
       ),
-      labelLarge: TextStyle(
-        fontSize: 17,
-        fontWeight: FontWeight.w700,
-      ),
+      labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
     );
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: fontFamily,
+      // النصوص اللاتينية (English) بتقع على Roboto المضمّن لو مفيش حرف في خط العربي.
+      fontFamilyFallback: const <String>['Roboto'],
       colorScheme: scheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: AppColors.cream,
       textTheme: textTheme,
       visualDensity: VisualDensity.comfortable,
+      splashFactory: NoSplash.splashFactory,
       cardTheme: const CardThemeData(
-        color: AppColors.surface,
+        color: AppColors.paper,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(24)),
+          borderRadius: BorderRadius.all(Radius.circular(22)),
+          side: BorderSide(color: AppColors.ink, width: 3),
         ),
       ),
       dialogTheme: const DialogThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.paper,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(28)),
+          borderRadius: BorderRadius.all(Radius.circular(24)),
+          side: BorderSide(color: AppColors.ink, width: 3),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.background,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 18,
-        ),
+        fillColor: AppColors.cream,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide.none,
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.ink, width: 3),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(56),
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          backgroundColor: AppColors.sun,
+          foregroundColor: AppColors.ink,
+          minimumSize: const Size.fromHeight(54),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
-          ),
-        ),
-      ),
-      segmentedButtonTheme: SegmentedButtonThemeData(
-        style: ButtonStyle(
-          padding: const WidgetStatePropertyAll<EdgeInsets>(
-            EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          ),
-          textStyle: const WidgetStatePropertyAll<TextStyle>(
-            TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          ),
-          shape: WidgetStatePropertyAll<RoundedRectangleBorder>(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            side: const BorderSide(color: AppColors.ink, width: 3),
           ),
         ),
       ),
@@ -130,11 +157,11 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         titleTextStyle: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          color: AppColors.textPrimary,
+          fontSize: 19,
+          fontWeight: FontWeight.w900,
+          color: AppColors.ink,
         ),
-        iconTheme: IconThemeData(color: AppColors.textPrimary),
+        iconTheme: IconThemeData(color: AppColors.ink),
       ),
     );
   }

@@ -15,7 +15,7 @@ class UcMasModule implements AppModule {
         titleAr: 'اليوسي ماس',
         subtitleAr: 'عداد سوروبان وحساب ذهني',
         icon: Icons.calculate_rounded,
-        color: Color(0xFF9B5DE5),
+        color: Color(0xFFFF9E3D),
       );
 
   @override

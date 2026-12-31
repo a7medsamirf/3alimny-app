@@ -12,10 +12,10 @@ class MiniGamesModule implements AppModule {
   @override
   SectionDescriptor get section => const SectionDescriptor(
         key: 'games',
-        titleAr: 'ألعاب تفاعلية',
+        titleAr: 'الألعاب',
         subtitleAr: 'مطابقة بطاقات وتحديات',
         icon: Icons.extension_rounded,
-        color: Color(0xFFFF8A3D),
+        color: Color(0xFF17A97C),
       );
 
   @override

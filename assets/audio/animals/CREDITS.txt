@@ -1,0 +1,27 @@
+CREDITS — أصوات الحيوانات
+
+المصدر: Openverse API (api.openverse.org) — ملفات Freesound بترخيص CC0 أو CC-BY.
+كل ملف مقصوص على ~٢ ثانية، أحادي، ومستوى الصوت موحّد (loudnorm -16 LUFS).
+الملفات اللي مش في القائمة دي مفيش لها صوت في التطبيق.
+
+file | animal | title | license | author | source
+sound-cow.mp3 | بقرة | herd of cows, mooing | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Martin.Sadoux | https://freesound.org/people/Martin.Sadoux/sounds/423912
+sound-horse.mp3 | حصان | Horse | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | poodaddy69 | https://freesound.org/people/poodaddy69/sounds/521246
+sound-sheep.mp3 | خروف | Sheep bleating | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | zachrau | https://freesound.org/people/zachrau/sounds/362283
+sound-goat.mp3 | ماعز | Single Goat Bleating 2x | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Kinoton | https://freesound.org/people/Kinoton/sounds/581240
+sound-chicken.mp3 | دجاجة | Chicken Single Alarm Call | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Rudmer_Rotteveel | https://freesound.org/people/Rudmer_Rotteveel/sounds/316920
+sound-rooster.mp3 | ديك | Rooster crow | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | jsbarrett | https://freesound.org/people/jsbarrett/sounds/200339
+sound-dog.mp3 | كلب | A dog barking (close recording) | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | felix.blume | https://freesound.org/people/felix.blume/sounds/199261
+sound-cat.mp3 | قطة | Cat Meow Meowing | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | deleted_user_7146007 | https://freesound.org/people/deleted_user_7146007/sounds/383427
+sound-rabbit.mp3 | أرنب | Rabbit oinks and squeaks | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | kessir | https://freesound.org/people/kessir/sounds/372075
+sound-donkey.mp3 | حمار | Donkeys braying at the market of Assem Souk | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | felix.blume | https://freesound.org/people/felix.blume/sounds/246406
+sound-elephant.mp3 | فيل | Elephant Trumpets Growls.flac | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | D.jones | https://freesound.org/people/D.jones/sounds/527845
+sound-bear.mp3 | دب | Grizzly Bear growl eating | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Nivatius | https://freesound.org/people/Nivatius/sounds/519599
+sound-crocodile.mp3 | تمساح | Crocodile scream (Amazonian Rainforest) | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | felix.blume | https://freesound.org/people/felix.blume/sounds/403373
+sound-snake.mp3 | ثعبان | Angry snake hissing. OWI.wav | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | JesterWhoo | https://freesound.org/people/JesterWhoo/sounds/706977
+sound-frog.mp3 | ضفدع | Frog croaking sound effect | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | betterchinese | https://freesound.org/people/betterchinese/sounds/354132
+sound-owl.mp3 | بومة | owl hoot | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | gadzooks | https://freesound.org/people/gadzooks/sounds/326350
+sound-fox.mp3 | ثعلب | urban fox call | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | timsc | https://freesound.org/people/timsc/sounds/546948
+sound-duck.mp3 | بطة | Ducks | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Zandtekenaar | https://freesound.org/people/Zandtekenaar/sounds/416519
+
+حيوانات من غير صوت مسجّل: أسد، قرد، سلحفاة، زرافة.

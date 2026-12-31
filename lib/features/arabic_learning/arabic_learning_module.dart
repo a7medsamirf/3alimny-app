@@ -3,29 +3,32 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app/app_module.dart';
 import '../../core/app/section_descriptor.dart';
 import '../../core/domain/difficulty_config.dart';
-import 'presentation/screens/arabic_learning_screen.dart';
+import 'presentation/screens/arabic_hub_screen.dart';
 
-/// وحدة قسم "تعلّم العربية".
+/// وحدة قسم "العربي": الحروف والأرقام والمدود بأصوات مسجّلة.
 ///
-/// هذا الملف هو الواجهة الوحيدة للقسم مع بقية التطبيق: منه تُبنى البطاقة في
-/// الشاشة الرئيسية، ومنه يعرف الراوتر أي شاشة يفتح. كل التفاصيل (البيانات،
-/// المنطق، الواجهة) داخل هذا المجلد.
+/// الشاشة تقرأ القسم الفرعي المطلوب من `arguments` لو موجود (زي ما الشاشة
+/// الرئيسية بتبعت `letters`)، وإلا بتفتح البانر والمداخل.
 class ArabicLearningModule implements AppModule {
   const ArabicLearningModule();
 
   @override
   SectionDescriptor get section => const SectionDescriptor(
         key: 'arabic',
-        titleAr: 'تعلّم العربية',
-        subtitleAr: 'حروف وكلمات ونطق صوتي',
+        titleAr: 'العربي',
+        subtitleAr: 'حروف وأرقام ونطق',
         icon: Icons.abc_rounded,
-        color: Color(0xFF3F8CFF),
+        color: Color(0xFFFF6B6B),
       );
 
   @override
-  Widget buildScreen(BuildContext context) => const ArabicLearningScreen();
+  Widget buildScreen(BuildContext context) {
+    final Object? arguments = ModalRoute.of(context)?.settings.arguments;
+    return ArabicHubScreen(
+      initialSection: arguments is String ? arguments : null,
+    );
+  }
 
   @override
-  String homeSummary(DifficultyConfig config) =>
-      '${config.letterCount} حرفًا • نطق صوتي';
+  String homeSummary(DifficultyConfig config) => '٢٨ حرف · ٢١ رقم';
 }

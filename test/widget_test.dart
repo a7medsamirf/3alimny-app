@@ -33,16 +33,16 @@ void main() {
 
     // نافذة الترحيب تظهر تلقائيًا في أول تشغيل.
     expect(find.text('أهلًا بك!'), findsOneWidget);
-    expect(find.text('يلا نبدأ'), findsOneWidget);
+    expect(find.text('يلا نبدأ'), findsWidgets);
 
     await tester.enterText(find.byType(TextField).first, 'يوسف');
-    await tester.tap(find.text('يلا نبدأ'));
+    await tester.tap(find.text('يلا نبدأ').last);
     await tester.pumpAndSettle();
 
     // بعد الحفظ يظهر الترحيب بالاسم وبطاقات الأقسام.
     expect(find.textContaining('يوسف'), findsWidgets);
-    expect(find.text('الأقسام'), findsOneWidget);
-    expect(find.text('تعلّم العربية'), findsOneWidget);
+    expect(find.text('مسارات التعلّم'), findsOneWidget);
+    expect(find.text('العربي'), findsOneWidget);
     expect(find.text('اليوسي ماس'), findsOneWidget);
   });
 
@@ -54,7 +54,7 @@ void main() {
     // اختيار عمر 4 سنوات ← المستوى السهل.
     await tester.tap(find.widgetWithText(ChoiceChip, '4'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('يلا نبدأ'));
+    await tester.tap(find.text('يلا نبدأ').last);
     await tester.pumpAndSettle();
 
     expect(find.text('4 بطاقات'), findsOneWidget);
@@ -70,7 +70,7 @@ void main() {
     await pumpApp(tester);
 
     await tester.enterText(find.byType(TextField).first, 'عمر');
-    await tester.tap(find.text('يلا نبدأ'));
+    await tester.tap(find.text('يلا نبدأ').last);
     await tester.pumpAndSettle();
 
     // بطاقة "اليوسي ماس" ← شاشة القسم (المعداد).
@@ -86,6 +86,6 @@ void main() {
         tester.state<NavigatorState>(find.byType(Navigator).first);
     navigator.pop();
     await tester.pumpAndSettle();
-    expect(find.text('الأقسام'), findsOneWidget);
+    expect(find.text('مسارات التعلّم'), findsOneWidget);
   });
 }

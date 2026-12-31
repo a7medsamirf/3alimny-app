@@ -12,10 +12,10 @@ class EnglishLearningModule implements AppModule {
   @override
   SectionDescriptor get section => const SectionDescriptor(
         key: 'english',
-        titleAr: 'تعلّم الإنجليزية',
-        subtitleAr: 'Phonics وحروف وكلمات',
+        titleAr: 'English',
+        subtitleAr: 'حروف وأرقام وكلمات',
         icon: Icons.translate_rounded,
-        color: Color(0xFF00A98F),
+        color: Color(0xFF3E6FC4),
       );
 
   @override

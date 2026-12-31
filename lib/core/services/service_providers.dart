@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../constants/app_constants.dart';
 import 'ads/ad_port_factory.dart';
+import 'audio/clip_audio_service.dart';
 import 'audio/tts_audio_service.dart';
 import 'ports/ad_port.dart';
 import 'ports/audio_port.dart';
@@ -72,3 +73,12 @@ class EntitlementsNotifier extends Notifier<bool> {
         .writeBool(AppConstants.storageKeySubscription, value);
   }
 }
+
+/// تشغيل الأصوات المسجّلة (مسار العربي). نسخة واحدة في التطبيق كله حتى يكون
+/// الصوت واحدًا في المرة، ونفس حالة الكتم في كل الشاشات.
+final Provider<ClipAudioService> clipAudioProvider =
+    Provider<ClipAudioService>((ref) {
+  final ClipAudioService service = ClipAudioService();
+  ref.onDispose(service.dispose);
+  return service;
+});

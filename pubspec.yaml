@@ -1,7 +1,7 @@
 name: kids_edu_app
-description: "تطبيق تعليمي تفاعلي للأطفال — الهيكل الأساسي (المرحلة الأولى)."
+description: "تطبيق علّمني التعليمي التفاعلي للأطفال — ريديزاين v2 + مسار العربي الكامل."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.4
@@ -12,7 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # واجهة Material — صارت حزمة مستقلة في Flutter 3.47+ بدل package:flutter/material.dart
+  # واجهة Material — حزمة مستقلة في Flutter 3.47+
   material_ui: ^1.14.0
   cupertino_icons: ^1.0.8
 
@@ -25,8 +25,11 @@ dependencies:
   # إعلانات متوافقة مع سياسة العائلات
   google_mobile_ads: ^9.3.0
 
-  # النطق الصوتي (عربي/إنجليزي)
+  # النطق الصوتي (لم يعد مستخدمًا في مسار العربي: العربي بيشتغل بملفات صوت مسجّلة)
   flutter_tts: ^4.2.5
+
+  # تشغيل ملفات الصوت المسجّلة (assets/audio)
+  audioplayers: ^6.8.1
 
   # الاشتراكات
   in_app_purchase: ^3.3.2
@@ -38,3 +41,26 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/audio/
+    - assets/audio/animals/
+    - assets/audio/animals/sounds/
+    - assets/audio/celebrate/
+    - assets/audio/colors/
+    - assets/audio/en/
+    - assets/audio/feedback/
+    - assets/audio/music/
+    - assets/audio/ui/
+    - assets/fonts/
+
+  fonts:
+    - family: AppUI
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Bold.ttf
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Bold.ttf
+    - family: AppGlyph
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic-Bold.ttf
