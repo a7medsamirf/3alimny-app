@@ -3,11 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/app/section_descriptor.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/brutal.dart';
+import 'home_illustrations.dart';
 
-/// كارت مسار تعلّم بلغة v2: خلفية ملوّنة، مربّع أبيض للأيقونة، وبادج أرقام.
+/// كارت مسار تعلّم بلغة التصميم v2 المحسّنة:
+/// خلفية ملوّنة نابضة، عنوان ووصف واضحين، رسمة كرتونية خاصة، وبادج أبيض أسفل الكارت.
 ///
-/// يُبنى من [SectionDescriptor] اللي القسم نفسه بيعلنه، فالشاشة الرئيسية ما
-/// تعرفش أي أقسام موجودة.
+/// يُبنى ديناميكيًا من [SectionDescriptor] الذي يعلنه كل قسم.
 class PathCard extends StatelessWidget {
   const PathCard({
     super.key,
@@ -19,50 +20,44 @@ class PathCard extends StatelessWidget {
 
   final SectionDescriptor section;
 
-  /// بادج الأرقام تحت الكارت (مثال: «٢٨ حرف · ٢١ رقم»).
+  /// بادج الملخص أسفل الكارت (مثال: «٢٨ حرف · ٢١ رقم»).
   final String tag;
 
   final VoidCallback onTap;
 
-  /// كارت عريض بعرض الشاشة بدل نص العرض.
+  /// كارت عريض بعرض الشاشة (يُستخدم فقط لو عدد الأقسام فردي).
   final bool wide;
 
   @override
   Widget build(BuildContext context) {
-    final Widget art = Container(
-      width: wide ? 44 : 40,
-      height: wide ? 44 : 40,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.paper,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.ink, width: 2.5),
-        boxShadow: AppShadows.hardSm,
-      ),
-      child: Icon(section.icon, size: wide ? 24 : 22, color: AppColors.ink),
+    final Widget art = PathIllustration(
+      sectionKey: section.key,
+      fallbackIcon: section.icon,
+      size: wide ? 54 : 42,
     );
 
     final Widget titles = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Text(
           section.titleAr,
-          style: const TextStyle(
-            fontSize: 15,
+          style: TextStyle(
+            fontSize: wide ? 16.5 : 13.8,
             fontWeight: FontWeight.w900,
             color: Colors.white,
-            height: 1.2,
+            height: 1.15,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: 2),
+        const SizedBox(height: 3),
         Text(
           section.subtitleAr,
           style: TextStyle(
-            fontSize: 10.5,
+            fontSize: 10,
             fontWeight: FontWeight.w700,
-            color: Colors.white.withValues(alpha: 0.9),
+            color: Colors.white.withValues(alpha: 0.94),
             height: 1.2,
           ),
           maxLines: 2,
@@ -71,50 +66,63 @@ class PathCard extends StatelessWidget {
       ],
     );
 
+    final Widget badge = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.paper,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.ink, width: 2),
+      ),
+      child: Text(
+        tag,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+          fontSize: 10.5,
+          fontWeight: FontWeight.w900,
+          color: AppColors.ink,
+          height: 1.2,
+        ),
+      ),
+    );
+
     return BrutalButton(
       onPressed: onTap,
       color: section.color,
       radius: 22,
-      padding: const EdgeInsets.all(12),
+      borderWidth: 2.8,
+      shadows: AppShadows.hard,
+      padding: EdgeInsets.fromLTRB(
+        wide ? 14 : 9,
+        wide ? 12 : 11,
+        wide ? 14 : 9,
+        10,
+      ),
       child: wide
           ? Row(
               children: <Widget>[
                 art,
                 const SizedBox(width: 10),
                 Expanded(child: titles),
-                const SizedBox(width: 8),
-                Pill(text: tag, fontSize: 10),
+                const SizedBox(width: 12),
+                badge,
               ],
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     art,
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 4),
                     Expanded(child: titles),
                   ],
                 ),
                 const SizedBox(height: 10),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.paper.withValues(alpha: 0.95),
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: AppColors.ink, width: 2),
-                  ),
-                  child: Text(
-                    tag,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.ink,
-                    ),
-                  ),
-                ),
+                badge,
               ],
             ),
     );

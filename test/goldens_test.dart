@@ -93,10 +93,13 @@ void _phone(WidgetTester tester) {
 void main() {
   setUpAll(() async {
     await _loadFont('AppUI', <String>['assets/fonts/NotoSansArabic-Bold.ttf']);
+    await _loadFont('AppGlyph', <String>['assets/fonts/NotoNaskhArabic-Bold.ttf']);
     await _loadFont('MaterialIcons', <String>[
       '$_fontsDir/MaterialIcons-Regular.otf',
+      'E:/MyWork/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     ]);
     await _loadFont('Roboto', <String>[
+      'assets/fonts/Roboto-Bold.ttf',
       '$_fontsDir/Roboto-Regular.ttf',
       '$_fontsDir/Roboto-Medium.ttf',
       '$_fontsDir/Roboto-Bold.ttf',

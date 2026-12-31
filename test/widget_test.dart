@@ -60,7 +60,10 @@ void main() {
     expect(find.text('4 بطاقات'), findsOneWidget);
 
     // التبديل إلى "صعب" يغيّر ملخص القسم فورًا إلى 12 بطاقة.
-    await tester.tap(find.text('صعب'));
+    final Finder hardButton = find.text('صعب');
+    await tester.ensureVisible(hardButton);
+    await tester.pumpAndSettle();
+    await tester.tap(hardButton);
     await tester.pumpAndSettle();
     expect(find.text('12 بطاقة'), findsOneWidget);
   });

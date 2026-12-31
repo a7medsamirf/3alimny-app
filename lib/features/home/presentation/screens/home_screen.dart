@@ -16,11 +16,15 @@ import '../../../../core/widgets/responsive.dart';
 import '../../../../core/widgets/welcome_child_dialog.dart';
 import '../../../child_profile/domain/models/child_profile.dart';
 import '../../../child_profile/presentation/providers/child_profile_provider.dart';
+import '../widgets/home_bottom_nav.dart';
+import '../widgets/home_illustrations.dart';
 import '../widgets/parent_zone_sheet.dart';
 import '../widgets/path_card.dart';
+import '../widgets/rewards_views.dart';
 
-/// الشاشة الرئيسية بريديزاين v2 (نفس لغة تصميم علّمني على الويب):
-/// كارت ترحيب، مسارات تعلّم ملوّنة، ودخول سريع للحروف والأرقام والمدود.
+/// الشاشة الرئيسية بريديزاين v2 المحسّن:
+/// ترويسة بسيطة، كارت ترحيب مع النجمة المبتسمة، شبكة مسارات تعلّم ٢×٢ برسوم
+/// كرتونية، ٣ كروت دخول سريع بعرض متساوٍ، وشريط تنقل سفلي متكامل.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -30,6 +34,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _welcomeRequested = false;
+  int _selectedTab = 0;
 
   @override
   void initState() {
@@ -90,10 +95,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.horizontalPadding,
-            vertical: 12,
+          padding: EdgeInsets.fromLTRB(
+            context.horizontalPadding,
+            10,
+            context.horizontalPadding,
+            18,
           ),
           child: Center(
             child: ConstrainedBox(
@@ -103,97 +111,216 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 children: <Widget>[
                   _TopBar(onParentZone: _openParentZone),
                   const SizedBox(height: 12),
-                  _HeroCard(
-                    profile: profile,
-                    onStart: () => _openArabicSection('letters'),
-                    onQuickGame: () => Navigator.of(context).pushNamed('/games'),
-                  ),
-                  const SizedBox(height: 12),
-                  BrutalCard(
-                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-                    child: const DifficultySelectorWidget(),
-                  ),
-                  const BrutalSectionTitle(
-                    title: 'مسارات التعلّم',
-                    sub: 'اختار مسارك المفضل',
-                  ),
-                  if (modules.length >= 2)
+                  if (_selectedTab == 0) ...<Widget>[
+                    _HeroCard(
+                      profile: profile,
+                      onStart: () => _openArabicSection('letters'),
+                      onQuickGame: () =>
+                          Navigator.of(context).pushNamed('/games'),
+                    ),
+                    const _SectionHeader(
+                      title: 'مسارات التعلّم',
+                      sub: 'اختار مسارك المفضل',
+                      showPartyPopper: true,
+                    ),
+                    _ModulesGrid(
+                      modules: modules,
+                      config: config,
+                      onOpen: _openModule,
+                    ),
+                    const _SectionHeader(
+                      title: 'دخول سريع',
+                      sub: 'دوس وابدأ على طول',
+                    ),
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Expanded(
-                          child: PathCard(
-                            section: modules[0].section,
-                            tag: modules[0].homeSummary(config),
-                            onTap: () => _openModule(modules[0]),
+                          child: _QuickCard(
+                            art: 'أ',
+                            label: 'الحروف',
+                            color: const Color(0xFFFF5A65),
+                            onTap: () => _openArabicSection('letters'),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: PathCard(
-                            section: modules[1].section,
-                            tag: modules[1].homeSummary(config),
-                            onTap: () => _openModule(modules[1]),
+                          child: _QuickCard(
+                            art: '١',
+                            label: 'الأرقام',
+                            color: const Color(0xFF2563EB),
+                            onTap: () => _openArabicSection('numbers'),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _QuickCard(
+                            art: 'با',
+                            label: 'المدود',
+                            color: const Color(0xFF10B981),
+                            onTap: () => _openArabicSection('madd'),
                           ),
                         ),
                       ],
                     ),
-                  for (final AppModule module in modules.skip(2)) ...<Widget>[
-                    const SizedBox(height: 12),
-                    PathCard(
-                      section: module.section,
-                      tag: module.homeSummary(config),
-                      wide: true,
-                      onTap: () => _openModule(module),
+                    const SizedBox(height: 16),
+                    const BrutalCard(
+                      color: AppColors.paper,
+                      radius: 18,
+                      shadows: AppShadows.hardSm,
+                      borderWidth: 2.4,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: DifficultySelectorWidget(
+                        compact: true,
+                        showHelperText: false,
+                      ),
+                    ),
+                    if (!isSubscribed) ...<Widget>[
+                      const SizedBox(height: 14),
+                      _UpgradeCard(onTap: _openSubscription),
+                    ],
+                    const SizedBox(height: 10),
+                    const AdBannerSlot(),
+                  ] else if (_selectedTab == 1) ...<Widget>[
+                    RewardsTabView(
+                      onStartLetters: () => _openArabicSection('letters'),
+                    ),
+                  ] else ...<Widget>[
+                    HonorBoardTabView(
+                      onStartLetters: () => _openArabicSection('letters'),
                     ),
                   ],
-                  const BrutalSectionTitle(
-                    title: 'دخول سريع',
-                    sub: 'دوس وابدأ على طول',
-                  ),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: <Widget>[
-                        _QuickCard(
-                          art: 'أ',
-                          label: 'الحروف',
-                          color: const Color(0xFFFF5A65),
-                          onTap: () => _openArabicSection('letters'),
-                        ),
-                        const SizedBox(width: 10),
-                        _QuickCard(
-                          art: '١',
-                          label: 'الأرقام',
-                          color: const Color(0xFF2563EB),
-                          onTap: () => _openArabicSection('numbers'),
-                        ),
-                        const SizedBox(width: 10),
-                        _QuickCard(
-                          art: 'با',
-                          label: 'المدود',
-                          color: const Color(0xFF10B981),
-                          onTap: () => _openArabicSection('madd'),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  if (!isSubscribed) _UpgradeCard(onTap: _openSubscription),
-                  const SizedBox(height: 12),
-                  const AdBannerSlot(),
-                  const SizedBox(height: 16),
                 ],
               ),
             ),
           ),
         ),
       ),
+      bottomNavigationBar: HomeBottomNav(
+        currentIndex: _selectedTab,
+        onChanged: (int index) => setState(() => _selectedTab = index),
+      ),
     );
   }
 }
 
-/// الترويسة: اسم التطبيق + كتم الصوت + منطقة الآباء.
+/// عنوان قسم أنيق بجانب أيقونة احتفال اختيارية.
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.title,
+    required this.sub,
+    this.showPartyPopper = false,
+  });
+
+  final String title;
+  final String sub;
+  final bool showPartyPopper;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16, bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              if (showPartyPopper) ...<Widget>[
+                const PartyPopperBadge(size: 22),
+                const SizedBox(width: 6),
+              ],
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 18.5,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.ink,
+                  height: 1.2,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            sub,
+            style: const TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: Color(0x9914224A),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// شبكة مسارات التعلّم ٢×٢ بارتفاع موحّد لكل صف.
+class _ModulesGrid extends StatelessWidget {
+  const _ModulesGrid({
+    required this.modules,
+    required this.config,
+    required this.onOpen,
+  });
+
+  final List<AppModule> modules;
+  final DifficultyConfig config;
+  final ValueChanged<AppModule> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Widget> rows = <Widget>[];
+    for (int i = 0; i < modules.length; i += 2) {
+      if (i > 0) rows.add(const SizedBox(height: 11));
+      if (i + 1 < modules.length) {
+        final AppModule first = modules[i];
+        final AppModule second = modules[i + 1];
+        rows.add(
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(
+                  child: PathCard(
+                    section: first.section,
+                    tag: first.homeSummary(config),
+                    onTap: () => onOpen(first),
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: PathCard(
+                    section: second.section,
+                    tag: second.homeSummary(config),
+                    onTap: () => onOpen(second),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      } else {
+        final AppModule last = modules[i];
+        rows.add(
+          PathCard(
+            section: last.section,
+            tag: last.homeSummary(config),
+            wide: true,
+            onTap: () => onOpen(last),
+          ),
+        );
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: rows,
+    );
+  }
+}
+
+/// الترويسة: شعار التطبيق (علّمني) + زر كتم الصوت الدائري + زر للأهل.
 class _TopBar extends ConsumerWidget {
   const _TopBar({required this.onParentZone});
 
@@ -205,29 +332,30 @@ class _TopBar extends ConsumerWidget {
     return Row(
       children: <Widget>[
         Container(
-          width: 34,
-          height: 34,
+          width: 38,
+          height: 38,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.sun,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppColors.ink, width: 2.5),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.ink, width: 2.6),
             boxShadow: AppShadows.hardSm,
           ),
           child: const Text(
             'ع',
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 19,
               fontWeight: FontWeight.w900,
               color: AppColors.ink,
+              height: 1,
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 10),
         const Text(
           'علّمني',
           style: TextStyle(
-            fontSize: 20,
+            fontSize: 22,
             fontWeight: FontWeight.w900,
             color: AppColors.ink,
           ),
@@ -240,9 +368,14 @@ class _TopBar extends ConsumerWidget {
               onPressed: audio.toggleMuted,
               color: muted ? AppColors.bubble : AppColors.leaf,
               radius: 999,
+              borderWidth: 2.5,
               shadows: AppShadows.hardSm,
               padding: const EdgeInsets.all(8),
-              child: Text(muted ? '🔇' : '🔊', style: const TextStyle(fontSize: 14)),
+              child: Icon(
+                muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                size: 19,
+                color: Colors.white,
+              ),
             );
           },
         ),
@@ -250,13 +383,14 @@ class _TopBar extends ConsumerWidget {
         BrutalButton(
           onPressed: onParentZone,
           radius: 999,
+          borderWidth: 2.5,
           shadows: AppShadows.hardSm,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(Icons.lock_rounded, size: 14, color: AppColors.ink),
-              SizedBox(width: 4),
+              Icon(Icons.lock_rounded, size: 15, color: AppColors.ink),
+              SizedBox(width: 5),
               Text(
                 'للأهل',
                 style: TextStyle(
@@ -273,7 +407,7 @@ class _TopBar extends ConsumerWidget {
   }
 }
 
-/// كارت الترحيب: بادج + عنوان + زرّين.
+/// كارت الترحيب: نصوص ودودة + النجمة المبتسمة + زرّين أساسيين.
 class _HeroCard extends StatelessWidget {
   const _HeroCard({
     required this.profile,
@@ -287,58 +421,85 @@ class _HeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String greeting = profile.isOnboarded
+        ? 'أهلًا يا ${profile.name}!'
+        : 'أهلًا يا بطل!';
+
     return BrutalCard(
-      padding: const EdgeInsets.all(16),
+      radius: 24,
+      borderWidth: 2.8,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const Pill(text: '🎓 رياض الأطفال', background: AppColors.sun, fontSize: 11),
-          const SizedBox(height: 10),
-          Text(
-            profile.isOnboarded ? 'أهلًا ${profile.name} 👋' : 'أهلًا بيك 👋',
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
-              color: AppColors.ink,
-              height: 1.25,
-            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              const StarMascot(size: 84),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      greeting,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.ink,
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    const Text(
+                      'تعلّم باللعب واكتشف كل يوم',
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.ink,
+                        height: 1.3,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      '٢٨ حرف و٢١ رقم بصوت مصري حقيقي',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0x9914224A),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 2),
-          const Text(
-            'تعلّم باللعب واكتشف كل يوم',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w900,
-              color: AppColors.ink,
-              height: 1.3,
-            ),
-          ),
-          const SizedBox(height: 6),
-          const Text(
-            '٢٨ حرف و٢١ رقم بصوت مصري حقيقي — من غير نت.',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: Color(0x9914224A),
-            ),
-          ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Row(
             children: <Widget>[
               Expanded(
                 child: BrutalButton(
                   onPressed: onStart,
                   color: AppColors.sun,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  radius: 16,
+                  borderWidth: 2.6,
+                  shadows: AppShadows.hardSm,
+                  padding: const EdgeInsets.symmetric(vertical: 11),
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      Text('✨', style: TextStyle(fontSize: 14)),
-                      SizedBox(width: 5),
+                      Icon(
+                        Icons.auto_awesome_rounded,
+                        size: 17,
+                        color: AppColors.ink,
+                      ),
+                      SizedBox(width: 6),
                       Text(
                         'يلا نبدأ',
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w900,
                           color: AppColors.ink,
                         ),
@@ -351,17 +512,24 @@ class _HeroCard extends StatelessWidget {
               Expanded(
                 child: BrutalButton(
                   onPressed: onQuickGame,
-                  color: AppColors.cream,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  color: AppColors.paper,
+                  radius: 16,
+                  borderWidth: 2.6,
+                  shadows: AppShadows.hardSm,
+                  padding: const EdgeInsets.symmetric(vertical: 11),
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      Text('🎲', style: TextStyle(fontSize: 14)),
-                      SizedBox(width: 5),
+                      Icon(
+                        Icons.casino_rounded,
+                        size: 17,
+                        color: AppColors.ink,
+                      ),
+                      SizedBox(width: 6),
                       Text(
                         'لعبة سريعة',
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w900,
                           color: AppColors.ink,
                         ),
@@ -378,7 +546,7 @@ class _HeroCard extends StatelessWidget {
   }
 }
 
-/// كارت صغير في شريط الدخول السريع.
+/// كارت كبير متساوي العرض في صف الدخول السريع.
 class _QuickCard extends StatelessWidget {
   const _QuickCard({
     required this.art,
@@ -394,44 +562,38 @@ class _QuickCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 92,
-      child: BrutalButton(
-        onPressed: onTap,
-        color: color,
-        radius: 18,
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-        child: Column(
-          children: <Widget>[
-            Container(
-              width: 40,
-              height: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.paper,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.ink, width: 2.5),
-              ),
-              child: Text(
-                art,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                  color: AppColors.ink,
-                ),
+    return BrutalButton(
+      onPressed: onTap,
+      color: color,
+      radius: 22,
+      borderWidth: 2.8,
+      shadows: AppShadows.hard,
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          SizedBox(
+            height: 52,
+            child: Center(
+              child: OutlinedStickerText(
+                text: art,
+                fontSize: art.length > 1 ? 36 : 42,
+                strokeWidth: 4.8,
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-              ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w900,
+              color: Colors.white,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -450,7 +612,21 @@ class _UpgradeCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       child: Row(
         children: <Widget>[
-          const Text('⭐', style: TextStyle(fontSize: 24)),
+          Container(
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.sun,
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.ink, width: 2.2),
+            ),
+            child: const Icon(
+              Icons.workspace_premium_rounded,
+              size: 22,
+              color: AppColors.ink,
+            ),
+          ),
           const SizedBox(width: 10),
           const Expanded(
             child: Column(
@@ -480,6 +656,7 @@ class _UpgradeCard extends StatelessWidget {
           BrutalButton(
             onPressed: onTap,
             shadows: AppShadows.hardSm,
+            borderWidth: 2.4,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: const Text(
               'اعرف أكتر',
