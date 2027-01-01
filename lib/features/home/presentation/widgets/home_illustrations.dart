@@ -14,6 +14,7 @@ class OutlinedStickerText extends StatelessWidget {
     this.fillColor = Colors.white,
     this.strokeColor = AppColors.ink,
     this.fontFamily = 'AppUI',
+    this.fontWeight = FontWeight.w900,
   });
 
   final String text;
@@ -22,6 +23,7 @@ class OutlinedStickerText extends StatelessWidget {
   final Color fillColor;
   final Color strokeColor;
   final String fontFamily;
+  final FontWeight fontWeight;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,7 @@ class OutlinedStickerText extends StatelessWidget {
       fontFamily: fontFamily,
       fontFamilyFallback: const <String>['AppUI', 'Roboto'],
       fontSize: fontSize,
-      fontWeight: FontWeight.w900,
+      fontWeight: fontWeight,
       height: 1.05,
     );
     return Stack(

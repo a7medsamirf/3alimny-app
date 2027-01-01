@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/services/audio/clip_audio_service.dart';
 import '../../../../core/services/service_providers.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/utils/arabic_digits.dart';
 import '../../../../core/widgets/brutal.dart';
 import '../../../../core/widgets/responsive.dart';
 import '../../domain/arabic_content.dart';
+import '../../../../core/widgets/arabic_numeral.dart';
 
 /// شبكة الأرقام من صفر لعشرين.
 class ArabicNumbersScreen extends ConsumerWidget {
@@ -97,14 +97,10 @@ class ArabicNumbersScreen extends ConsumerWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
-                            Text(
-                              arabicNumber(item.value),
-                              style: const TextStyle(
-                                fontSize: 26,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                height: 1.1,
-                              ),
+                            ArabicNumeral(
+                              item.value,
+                              fontSize: 26,
+                              color: Colors.white,
                             ),
                             const SizedBox(height: 4),
                             FittedBox(
@@ -199,13 +195,23 @@ class _NumberDetailScreenState extends ConsumerState<NumberDetailScreen> {
                   Row(
                     children: <Widget>[
                       Expanded(
-                        child: Text(
-                          'رقم ${arabicNumber(item.value)}',
-                          style: const TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.ink,
-                          ),
+                        child: Row(
+                          children: <Widget>[
+                            const Text(
+                              'رقم',
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            ArabicNumeral(
+                              item.value,
+                              fontSize: 22,
+                              color: AppColors.ink,
+                            ),
+                          ],
                         ),
                       ),
                       BrutalBackButton(
@@ -222,14 +228,10 @@ class _NumberDetailScreenState extends ConsumerState<NumberDetailScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
-                        Text(
-                          arabicNumber(item.value),
-                          style: const TextStyle(
-                            fontSize: 82,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            height: 1.1,
-                          ),
+                        ArabicNumeral(
+                          item.value,
+                          fontSize: 82,
+                          color: Colors.white,
                         ),
                         const SizedBox(width: 14),
                         Container(
@@ -243,13 +245,10 @@ class _NumberDetailScreenState extends ConsumerState<NumberDetailScreen> {
                                 Border.all(color: AppColors.ink, width: 2.5),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Text(
-                            arabicNumber(item.value),
-                            style: const TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.ink,
-                            ),
+                          child: ArabicNumeral(
+                            item.value,
+                            fontSize: 30,
+                            color: AppColors.ink,
                           ),
                         ),
                       ],

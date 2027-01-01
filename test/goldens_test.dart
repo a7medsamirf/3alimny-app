@@ -9,10 +9,13 @@ import 'package:kids_edu_app/core/services/audio/clip_audio_service.dart';
 import 'package:kids_edu_app/core/services/service_providers.dart';
 import 'package:kids_edu_app/core/services/storage/local_storage_service.dart';
 import 'package:kids_edu_app/core/theme/app_theme.dart';
+import 'package:kids_edu_app/features/animals/presentation/screens/animals_screens.dart';
 import 'package:kids_edu_app/features/arabic_learning/presentation/screens/arabic_hub_screen.dart';
 import 'package:kids_edu_app/features/arabic_learning/presentation/screens/arabic_letters_screen.dart';
 import 'package:kids_edu_app/features/arabic_learning/presentation/screens/arabic_madd_screen.dart';
 import 'package:kids_edu_app/features/arabic_learning/presentation/screens/arabic_numbers_screen.dart';
+import 'package:kids_edu_app/features/colors/presentation/screens/colors_screens.dart';
+import 'package:kids_edu_app/features/english_learning/presentation/screens/english_hub_screen.dart';
 import 'package:kids_edu_app/features/audio_library/presentation/screens/audio_library_screen.dart';
 import 'package:kids_edu_app/features/games/domain/game_questions.dart';
 import 'package:kids_edu_app/features/fun/presentation/screens/draw_color_screen.dart';
@@ -93,7 +96,7 @@ Widget _wrap(ProviderContainer container, Widget child) {
     container: container,
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
+      theme: AppTheme.light(extraFallback: const <String>['AppEmoji']),
       locale: const Locale('ar'),
       supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -119,6 +122,9 @@ void main() {
   setUpAll(() async {
     await _loadFont('AppUI', <String>['assets/fonts/NotoSansArabic-Bold.ttf']);
     await _loadFont('AppGlyph', <String>['assets/fonts/NotoNaskhArabic-Bold.ttf']);
+    // خط إيموجي في بيئة الرسم: من غيره الإيموجي بيطلع مربعات فاضية في البروفات
+    // (على أندرويد و iOS النظام فيه خط إيموجي، فالمشكلة في المعاينة بس).
+    await _loadFont('AppEmoji', <String>['test/fonts/NotoEmoji.ttf']);
     await _loadFont('MaterialIcons', <String>[
       '$_fontsDir/MaterialIcons-Regular.otf',
       'E:/MyWork/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
@@ -408,6 +414,39 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/21-level.png'),
+    );
+  });
+
+  testWidgets('golden: الحيوانات', (WidgetTester tester) async {
+    _phone(tester);
+    final ProviderContainer container = await _container();
+    await tester.pumpWidget(_wrap(container, const AnimalsScreen()));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/11-animals.png'),
+    );
+  });
+
+  testWidgets('golden: الألوان', (WidgetTester tester) async {
+    _phone(tester);
+    final ProviderContainer container = await _container();
+    await tester.pumpWidget(_wrap(container, const ColorsScreen()));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/09-colors.png'),
+    );
+  });
+
+  testWidgets('golden: هب الإنجليزي', (WidgetTester tester) async {
+    _phone(tester);
+    final ProviderContainer container = await _container();
+    await tester.pumpWidget(_wrap(container, const EnglishHubScreen()));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/06-english-hub.png'),
     );
   });
 }

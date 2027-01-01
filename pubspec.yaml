@@ -30,7 +30,6 @@ dependencies:
 
   # الاشتراكات
   in_app_purchase: ^3.3.2
-  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -47,6 +46,8 @@ flutter:
     - assets/audio/celebrate/
     - assets/audio/colors/
     - assets/audio/en/
+    - assets/audio/en/words/
+    - assets/audio/en/ui/
     - assets/audio/feedback/
     - assets/audio/music/
     - assets/audio/ui/

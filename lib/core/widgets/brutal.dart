@@ -110,12 +110,14 @@ class Pill extends StatelessWidget {
     this.background = AppColors.paper,
     this.foreground = AppColors.ink,
     this.fontSize = 11,
+    this.icon,
   });
 
   final String text;
   final Color background;
   final Color foreground;
   final double fontSize;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -127,16 +129,27 @@ class Pill extends StatelessWidget {
         border: Border.all(color: AppColors.ink, width: 2.5),
         boxShadow: AppShadows.hardSm,
       ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: fontSize,
-          fontWeight: FontWeight.w900,
-          color: foreground,
-          height: 1.2,
-        ),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          if (icon != null) ...<Widget>[
+            Icon(icon, size: fontSize + 3, color: foreground),
+            const SizedBox(width: 4),
+          ],
+          Flexible(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: fontSize,
+                fontWeight: FontWeight.w900,
+                color: foreground,
+                height: 1.2,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -211,7 +224,7 @@ class BrutalBackButton extends StatelessWidget {
       child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Icon(Icons.arrow_forward_rounded, size: 16, color: AppColors.ink),
+          Icon(Icons.arrow_back_rounded, size: 16, color: AppColors.ink),
           SizedBox(width: 4),
           Text(
             'رجوع',

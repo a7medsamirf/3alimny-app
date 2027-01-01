@@ -10,6 +10,25 @@ import '../widgets/games_illustrations.dart';
 import '../widgets/neo_brutal_game_card.dart';
 import '../widgets/quiz_shell.dart';
 import 'memory_game_screen.dart';
+import '../../../colors/presentation/screens/coloring_screen.dart';
+import '../../domain/game_questions_b2.dart' as q2;
+import '../../domain/game_questions_b3.dart' as q3;
+import '../../domain/game_questions_b4.dart' as q4;
+import '../widgets/game_icons.dart';
+import '../widgets/quiz_shell_v2.dart' as v2;
+import 'color_cards_screen.dart';
+import 'color_train_screen.dart';
+import 'dots_screen.dart';
+import 'find_letter_screen.dart';
+import 'listen_choose_screen.dart';
+import 'match_letter_screen.dart';
+import 'music_screen.dart';
+import 'numpad_screen.dart';
+import 'order_letters_screen.dart';
+import 'puzzle_screen.dart';
+import 'tap_count_screen.dart';
+import 'trace_screen.dart';
+import 'word_spell_screen.dart';
 
 /// خلفية شاشة الألعاب: كريمي فاتح `#FFFDF5`.
 const Color _kGamesBg = Color(0xFFFFFDF5);
@@ -110,6 +129,99 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
           title: 'إيه الناقص؟',
           emoji: '❓',
           builder: buildMissing,
+        ),
+      // ── ألعاب منقولة من شجرة العمل (كانت «قريباً» في الريبو) ──
+      'trace' => const TraceScreen(numbers: false),
+      'ntrace' => const TraceScreen(numbers: true),
+      'match' => const MatchLetterScreen(),
+      'sizecmp' => v2.QuizGameScreen(
+          gameKey: 'sizecmp',
+          title: 'الكبير والصغير',
+          icon: gameIcon('sizecmp'),
+          builder: q2.buildSizeCompare,
+        ),
+      'shapes' => v2.QuizGameScreen(
+          gameKey: 'shapes',
+          title: 'الأشكال',
+          icon: gameIcon('shapes'),
+          builder: q2.buildShapes,
+        ),
+      'tapcount' => const TapCountScreen(),
+      'countmatch' => v2.QuizGameScreen(
+          gameKey: 'countmatch',
+          title: 'وصّل الرقم بالمجموعة',
+          icon: gameIcon('countmatch'),
+          builder: q2.buildCountMatch,
+        ),
+      'dots' => const DotsScreen(),
+      'numpad' => const NumpadScreen(),
+      'balloons' => v2.QuizGameScreen(
+          gameKey: 'balloons',
+          title: 'بالونات الأرقام',
+          icon: gameIcon('balloons'),
+          builder: q3.buildBalloons,
+          optionColumns: 3,
+        ),
+      'colortrain' => const ColorTrainScreen(),
+      'colorcards' => const ColorCardsScreen(),
+      'color' => const ColoringScreen(),
+      'puzzle' => const PuzzleScreen(),
+      'music' => const MusicScreen(),
+      'find' => const FindLetterScreen(),
+      'order' => const OrderLettersScreen(),
+      'word' => const WordSpellScreen(spell: false),
+      'spell' => const WordSpellScreen(spell: true),
+      'wordpic' => v2.QuizGameScreen(
+          gameKey: 'wordpic',
+          title: 'حرف وكلمة',
+          icon: gameIcon('wordpic'),
+          builder: q2.buildWordPic,
+        ),
+      'listen' => const ListenChooseScreen(),
+      'position' => v2.QuizGameScreen(
+          gameKey: 'position',
+          title: 'الحرف فين؟',
+          icon: gameIcon('position'),
+          builder: q4.buildPosition,
+        ),
+      'wildfarm' => v2.QuizGameScreen(
+          gameKey: 'wildfarm',
+          title: 'البرية والمزرعة',
+          icon: gameIcon('wildfarm'),
+          builder: q2.buildWildFarm,
+        ),
+      'babymatch' => v2.QuizGameScreen(
+          gameKey: 'babymatch',
+          title: 'الأم وصغيرها',
+          icon: gameIcon('babymatch'),
+          builder: q2.buildBabyMatch,
+        ),
+      'animalsound' => v2.QuizGameScreen(
+          gameKey: 'animalsound',
+          title: 'اسمع الصوت واختار',
+          icon: gameIcon('animalsound'),
+          builder: q2.buildAnimalSound,
+        ),
+      'quiz' => v2.QuizGameScreen(
+          gameKey: 'quiz',
+          title: 'امتحان صغير',
+          icon: gameIcon('quiz'),
+          builder: q4.buildQuizMix,
+          totalRounds: 6,
+        ),
+      'firstsound' => v2.QuizGameScreen(
+          gameKey: 'firstsound',
+          title: 'أول صوت',
+          icon: gameIcon('firstsound'),
+          builder: q4.buildFirstSound,
+          totalRounds: 6,
+        ),
+      'soundhunt' => v2.QuizGameScreen(
+          gameKey: 'soundhunt',
+          title: 'صوت الحرف',
+          icon: gameIcon('soundhunt'),
+          builder: q4.buildSoundHunt,
+          totalRounds: 6,
         ),
       _ => null,
     };

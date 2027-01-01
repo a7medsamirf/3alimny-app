@@ -5,6 +5,7 @@ import '../../../../core/services/audio/clip_audio_service.dart';
 import '../../../../core/services/service_providers.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/arabic_digits.dart';
+import '../../../../core/widgets/arabic_numeral.dart';
 import '../../../../core/widgets/brutal.dart';
 import '../../../../core/widgets/responsive.dart';
 import '../../../home/presentation/widgets/home_illustrations.dart';
@@ -125,13 +126,47 @@ class ArabicLettersScreen extends ConsumerWidget {
                                     const SizedBox(height: 4),
                                     RainbowProgressBar(progress: progress),
                                     const SizedBox(height: 3),
-                                    Text(
-                                      'تم إنجاز ${arabicNumber(heardCount)} من ${arabicNumber(total)} حرفًا',
-                                      style: const TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        color: Color(0x9914224A),
-                                      ),
+                                    Row(
+                                      children: <Widget>[
+                                        const Text(
+                                          'تم إنجاز',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0x9914224A),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        ArabicNumeral(
+                                          heardCount,
+                                          fontSize: 11,
+                                          color: const Color(0x9914224A),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        const Text(
+                                          'من',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0x9914224A),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        ArabicNumeral(
+                                          total,
+                                          fontSize: 11,
+                                          color: const Color(0x9914224A),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        const Text(
+                                          'حرفًا',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0x9914224A),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
@@ -812,6 +847,8 @@ class _LetterHeroCard extends StatelessWidget {
                               text: letter.letter,
                               fontSize: 122,
                               strokeWidth: 9,
+                              fontFamily: 'AppGlyph',
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),

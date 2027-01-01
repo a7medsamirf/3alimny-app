@@ -99,6 +99,7 @@ const List<GameInfo> gameCatalog = <GameInfo>[
     category: 'thinking',
     imageAsset: 'assets/images/games/tracing_pencil.png',
     cardColor: 0xFFFFD233,
+      isReady: true,
   ),
   GameInfo(
     key: 'match',
@@ -108,6 +109,7 @@ const List<GameInfo> gameCatalog = <GameInfo>[
     category: 'puzzles',
     imageAsset: 'assets/images/games/letter_match_puzzle.png',
     cardColor: 0xFF2DD4BF,
+      isReady: true,
   ),
   GameInfo(
     key: 'sizecmp',
@@ -117,6 +119,7 @@ const List<GameInfo> gameCatalog = <GameInfo>[
     category: 'thinking',
     imageAsset: 'assets/images/games/size_compare.png',
     cardColor: 0xFF34D399,
+      isReady: true,
   ),
 
   // ── باقي ألعاب التفكير ──
@@ -135,6 +138,7 @@ const List<GameInfo> gameCatalog = <GameInfo>[
     subtitle: 'توصيل وتصنيف',
     emoji: '🔺',
     category: 'thinking',
+      isReady: true,
   ),
 
   // ── حساب ──
@@ -165,12 +169,12 @@ const List<GameInfo> gameCatalog = <GameInfo>[
     cardColor: 0xFFFB923C,
     isReady: true,
   ),
-  GameInfo(key: 'tapcount', name: 'عدّ باللمس', emoji: '👆', category: 'math'),
-  GameInfo(key: 'countmatch', name: 'وصّل الرقم', emoji: '🧮', category: 'math'),
-  GameInfo(key: 'dots', name: 'وصّل النقط', emoji: '✏️', category: 'math'),
-  GameInfo(key: 'numpad', name: 'لوحة الأرقام', emoji: '⌨️', category: 'math'),
-  GameInfo(key: 'balloons', name: 'بالونات الأرقام', emoji: '🎈', category: 'math'),
-  GameInfo(key: 'ntrace', name: 'اكتب الرقم', emoji: '✏️', category: 'math'),
+  GameInfo(key: 'tapcount', name: 'عدّ باللمس', emoji: '👆', category: 'math', isReady: true,),
+  GameInfo(key: 'countmatch', name: 'وصّل الرقم', emoji: '🧮', category: 'math', isReady: true,),
+  GameInfo(key: 'dots', name: 'وصّل النقط', emoji: '✏️', category: 'math', isReady: true,),
+  GameInfo(key: 'numpad', name: 'لوحة الأرقام', emoji: '⌨️', category: 'math', isReady: true,),
+  GameInfo(key: 'balloons', name: 'بالونات الأرقام', emoji: '🎈', category: 'math', isReady: true,),
+  GameInfo(key: 'ntrace', name: 'اكتب الرقم', emoji: '✏️', category: 'math', isReady: true,),
 
   // ── ألوان ──
   GameInfo(
@@ -182,13 +186,13 @@ const List<GameInfo> gameCatalog = <GameInfo>[
     cardColor: 0xFFF472B6,
     isReady: true,
   ),
-  GameInfo(key: 'colortrain', name: 'قطار الألوان', emoji: '🚂', category: 'colors'),
-  GameInfo(key: 'colorcards', name: 'بطاقات الألوان', emoji: '🃏', category: 'colors'),
-  GameInfo(key: 'color', name: 'لوّن', emoji: '🎨', category: 'colors'),
+  GameInfo(key: 'colortrain', name: 'قطار الألوان', emoji: '🚂', category: 'colors', isReady: true,),
+  GameInfo(key: 'colorcards', name: 'بطاقات الألوان', emoji: '🃏', category: 'colors', isReady: true,),
+  GameInfo(key: 'color', name: 'لوّن', emoji: '🎨', category: 'colors', isReady: true,),
 
   // ── بازل ──
-  GameInfo(key: 'puzzle', name: 'البازل', emoji: '🧩', category: 'puzzles'),
-  GameInfo(key: 'music', name: 'الآلة الموسيقية', emoji: '🎹', category: 'puzzles'),
+  GameInfo(key: 'puzzle', name: 'البازل', emoji: '🧩', category: 'puzzles', isReady: true,),
+  GameInfo(key: 'music', name: 'الآلة الموسيقية', emoji: '🎹', category: 'puzzles', isReady: true,),
 
   // ── مراجعة ──
   GameInfo(
@@ -200,19 +204,19 @@ const List<GameInfo> gameCatalog = <GameInfo>[
     cardColor: 0xFF2DD4BF,
     isReady: true,
   ),
-  GameInfo(key: 'find', name: 'دور على الحرف', emoji: '🔎', category: 'review'),
-  GameInfo(key: 'order', name: 'رتّب الحروف', emoji: '🪜', category: 'review'),
-  GameInfo(key: 'word', name: 'رتّب الكلمة', emoji: '🔤', category: 'review'),
-  GameInfo(key: 'spell', name: 'هجّي الكلمة', emoji: '🔤', category: 'review'),
-  GameInfo(key: 'wordpic', name: 'حرف وكلمة', emoji: '🖼️', category: 'review'),
-  GameInfo(key: 'listen', name: 'اسمع واختار', emoji: '👂', category: 'review'),
-  GameInfo(key: 'position', name: 'الحرف فين؟', emoji: '📍', category: 'review'),
-  GameInfo(key: 'wildfarm', name: 'البرية والمزرعة', emoji: '🌍', category: 'review'),
-  GameInfo(key: 'babymatch', name: 'الأم وصغيرها', emoji: '🐣', category: 'review'),
-  GameInfo(key: 'animalsound', name: 'اسمع الصوت', emoji: '👂', category: 'review'),
-  GameInfo(key: 'quiz', name: 'امتحان صغير', emoji: '🎯', category: 'review'),
-  GameInfo(key: 'firstsound', name: 'أول صوت', emoji: '🗣️', category: 'review'),
-  GameInfo(key: 'soundhunt', name: 'صوت الحرف', emoji: '👂', category: 'review'),
+  GameInfo(key: 'find', name: 'دور على الحرف', emoji: '🔎', category: 'review', isReady: true,),
+  GameInfo(key: 'order', name: 'رتّب الحروف', emoji: '🪜', category: 'review', isReady: true,),
+  GameInfo(key: 'word', name: 'رتّب الكلمة', emoji: '🔤', category: 'review', isReady: true,),
+  GameInfo(key: 'spell', name: 'هجّي الكلمة', emoji: '🔤', category: 'review', isReady: true,),
+  GameInfo(key: 'wordpic', name: 'حرف وكلمة', emoji: '🖼️', category: 'review', isReady: true,),
+  GameInfo(key: 'listen', name: 'اسمع واختار', emoji: '👂', category: 'review', isReady: true,),
+  GameInfo(key: 'position', name: 'الحرف فين؟', emoji: '📍', category: 'review', isReady: true,),
+  GameInfo(key: 'wildfarm', name: 'البرية والمزرعة', emoji: '🌍', category: 'review', isReady: true,),
+  GameInfo(key: 'babymatch', name: 'الأم وصغيرها', emoji: '🐣', category: 'review', isReady: true,),
+  GameInfo(key: 'animalsound', name: 'اسمع الصوت', emoji: '👂', category: 'review', isReady: true,),
+  GameInfo(key: 'quiz', name: 'امتحان صغير', emoji: '🎯', category: 'review', isReady: true,),
+  GameInfo(key: 'firstsound', name: 'أول صوت', emoji: '🗣️', category: 'review', isReady: true,),
+  GameInfo(key: 'soundhunt', name: 'صوت الحرف', emoji: '👂', category: 'review', isReady: true,),
 ];
 
 /// الألعاب المتعملة فعلًا.

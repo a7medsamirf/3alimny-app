@@ -55,7 +55,9 @@ class AppTheme {
 
   static const String fontFamily = 'AppUI';
 
-  static ThemeData light() {
+  /// [extraFallback] بيضيف خطوط احتياطية بعد Roboto — بيستخدمه اختبار
+  /// البروفات عشان يحمّل خط إيموجي، فالإيموجي يبان في الصور المرسومة.
+  static ThemeData light({List<String> extraFallback = const <String>[]}) {
     final ColorScheme scheme = ColorScheme.fromSeed(
       seedColor: AppColors.bubble,
       brightness: Brightness.light,
@@ -108,7 +110,7 @@ class AppTheme {
       useMaterial3: true,
       fontFamily: fontFamily,
       // النصوص اللاتينية (English) بتقع على Roboto المضمّن لو مفيش حرف في خط العربي.
-      fontFamilyFallback: const <String>['Roboto'],
+      fontFamilyFallback: <String>['Roboto', ...extraFallback],
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.cream,
       textTheme: textTheme,

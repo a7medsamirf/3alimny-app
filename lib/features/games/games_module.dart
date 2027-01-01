@@ -22,5 +22,5 @@ class GamesModule implements AppModule {
   Widget buildScreen(BuildContext context) => const GamesHubScreen();
 
   @override
-  String homeSummary(DifficultyConfig config) => '٩ ألعاب شغالة';
+  String homeSummary(DifficultyConfig config) => '٣٧ لعبة شغالة';
 }

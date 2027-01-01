@@ -77,8 +77,8 @@ class EnglishLearningScreen extends ConsumerWidget {
                       return _PhonicsCard(
                         item: item,
                         showSentence: showSentence,
-                        onTap: () => ref.read(audioPortProvider).speakEnglish(
-                              '${item.letter}. ${item.word}',
+                        onTap: () => ref.read(clipAudioProvider).play(
+                              'en/letter-${item.letter.toLowerCase()}',
                             ),
                       );
                     },

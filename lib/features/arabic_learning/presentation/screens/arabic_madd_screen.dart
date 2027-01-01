@@ -189,17 +189,29 @@ class _MaddDetailScreenState extends ConsumerState<MaddDetailScreen> {
                     BrutalCard(
                       child: Row(
                         children: <Widget>[
-                          Text(
-                            _item.forms[i],
-                            style: const TextStyle(
-                              fontSize: 40,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.ink,
+                          Expanded(
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  _item.forms[i],
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: const TextStyle(
+                                    fontFamily: 'AppGlyph',
+                                    fontSize: 46,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.ink,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                          const Spacer(),
+                          const SizedBox(width: 12),
                           Text(
                             labels[i],
+                            maxLines: 1,
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w900,

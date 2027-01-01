@@ -5,6 +5,7 @@ import '../../../../core/services/service_providers.dart';
 import '../../../../core/widgets/responsive.dart';
 import '../../../../core/domain/difficulty_config.dart';
 import '../../../child_profile/presentation/providers/child_profile_provider.dart';
+import '../../domain/arabic_content.dart' as content;
 import '../../domain/arabic_letters.dart';
 
 /// قسم تعليم العربية.
@@ -12,6 +13,14 @@ import '../../domain/arabic_letters.dart';
 /// واجهة RTL كاملة (اتجاه التطبيق الافتراضي)، ونطق صوتي عند لمس أي حرف
 /// عبر [AudioService]. عدد الحروف المعروضة يأتي من مستوى الصعوبة الحالي،
 /// فتتحدّث القائمة فورًا عند تغيير المستوى من الشاشة الرئيسية.
+/// اسم مقطع صوت الحرف المسجّل (assets/audio) من محتوى القسم.
+String _clipFor(String letter) {
+  for (final content.ArabicLetter item in content.arabicLetters) {
+    if (item.letter == letter) return item.audio;
+  }
+  return '';
+}
+
 class ArabicLearningScreen extends ConsumerWidget {
   const ArabicLearningScreen({super.key});
 
@@ -77,8 +86,8 @@ class ArabicLearningScreen extends ConsumerWidget {
                     final ArabicLetter item = letters[index];
                     return _LetterCard(
                       letter: item,
-                      onTap: () => ref.read(audioPortProvider).speakArabic(
-                            '${item.name}، ${item.exampleWord}',
+                      onTap: () => ref.read(clipAudioProvider).play(
+                            _clipFor(item.letter),
                           ),
                     );
                   },
