@@ -25,14 +25,12 @@ dependencies:
   # إعلانات متوافقة مع سياسة العائلات
   google_mobile_ads: ^9.3.0
 
-  # النطق الصوتي (لم يعد مستخدمًا في مسار العربي: العربي بيشتغل بملفات صوت مسجّلة)
-  flutter_tts: ^4.2.5
-
   # تشغيل ملفات الصوت المسجّلة (assets/audio)
   audioplayers: ^6.8.1
 
   # الاشتراكات
   in_app_purchase: ^3.3.2
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -53,6 +51,7 @@ flutter:
     - assets/audio/music/
     - assets/audio/ui/
     - assets/fonts/
+    - assets/images/games/
 
   fonts:
     - family: AppUI

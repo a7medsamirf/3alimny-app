@@ -1,7 +1,7 @@
 import 'app_module.dart';
 import '../../features/arabic_learning/arabic_learning_module.dart';
 import '../../features/english_learning/english_learning_module.dart';
-import '../../features/mini_games/mini_games_module.dart';
+import '../../features/games/games_module.dart';
 import '../../features/uc_mas/uc_mas_module.dart';
 
 /// **السجل المركزي للأقسام** — المكان الوحيد الذي تُعلَن فيه الأقسام.
@@ -13,7 +13,7 @@ import '../../features/uc_mas/uc_mas_module.dart';
 const List<AppModule> appModules = <AppModule>[
   ArabicLearningModule(),
   EnglishLearningModule(),
-  MiniGamesModule(),
+  GamesModule(),
   UcMasModule(),
 ];
 

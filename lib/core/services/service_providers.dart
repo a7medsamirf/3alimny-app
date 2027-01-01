@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../constants/app_constants.dart';
 import 'ads/ad_port_factory.dart';
 import 'audio/clip_audio_service.dart';
-import 'audio/tts_audio_service.dart';
+import 'audio/silent_audio_service.dart';
 import 'ports/ad_port.dart';
 import 'ports/audio_port.dart';
 import 'ports/purchase_port.dart';
@@ -26,7 +26,7 @@ final Provider<StoragePort> storagePortProvider = Provider<StoragePort>(
 
 /// النطق الصوتي.
 final Provider<AudioPort> audioPortProvider = Provider<AudioPort>(
-  (ref) => TtsAudioService(),
+  (ref) => const SilentAudioService(),
 );
 
 /// الإعلانات: AdMob على أندرويد/آيفون، وتعطيل كامل على ويندوز.

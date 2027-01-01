@@ -9,6 +9,9 @@ import '../../../arabic_learning/presentation/providers/arabic_progress_provider
 import '../../../child_profile/domain/models/child_profile.dart';
 import '../../../child_profile/presentation/providers/child_profile_provider.dart';
 import 'home_illustrations.dart';
+import '../../../games/presentation/providers/games_progress_provider.dart';
+import '../../../rewards/domain/sticker.dart';
+import '../../../rewards/presentation/providers/stickers_seen_provider.dart';
 
 /// شاشة "جوائزي" (بيانات حقيقية من تقدّم الطفل المحفوظ محليًا).
 class RewardsTabView extends ConsumerWidget {
@@ -20,6 +23,9 @@ class RewardsTabView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ChildProfile profile = ref.watch(childProfileProvider);
     final int heardCount = ref.watch(arabicHeardProvider).length;
+    final GamesProgress games = ref.watch(gamesProgressProvider);
+    final int openedStickers = unlockedStickers(games).length;
+    final int newStickers = ref.watch(newStickersCountProvider);
     final int totalLetters = arabicLetters.length;
     final double progress =
         totalLetters == 0 ? 0 : (heardCount / totalLetters).clamp(0, 1);
@@ -182,7 +188,53 @@ class RewardsTabView extends ConsumerWidget {
             );
           },
         ),
-        const SizedBox(height: 16),
+        const BrutalSectionTitle(
+          title: 'ستيكرات الألعاب',
+          sub: 'بتفتح لما تلعب وتكسب نجوم',
+        ),
+        BrutalButton(
+          onPressed: () => Navigator.of(context).pushNamed('/stickers'),
+          color: AppColors.grape,
+          expand: true,
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: <Widget>[
+              const Text('🎈', style: TextStyle(fontSize: 24)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    const Text(
+                      'ألبوم الستيكرات',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                    Text(
+                      'فتحت ${arabicNumber(openedStickers)} من ${arabicNumber(stickers.length)} ستيكر',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xCC14224A),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (newStickers > 0)
+                Pill(
+                  text: '${arabicNumber(newStickers)} جديد',
+                  background: AppColors.bubble,
+                  foreground: Colors.white,
+                  fontSize: 9,
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
         BrutalButton(
           onPressed: onStartLetters,
           color: AppColors.sun,

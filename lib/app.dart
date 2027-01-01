@@ -4,6 +4,7 @@ import 'core/app/app_router.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/presentation/screens/home_screen.dart';
+import 'features/home/presentation/widgets/app_bottom_bar_shell.dart';
 
 /// جذر التطبيق.
 ///
@@ -18,6 +19,7 @@ class KidsEduApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: appNavigatorKey,
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
@@ -25,6 +27,10 @@ class KidsEduApp extends StatelessWidget {
       supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
       // التعريب الكامل لنصوص Material (أزرار الرجوع، الحوارات، إلخ).
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (BuildContext context, Widget? child) {
+        if (child == null) return const SizedBox.shrink();
+        return AppBottomBarShell(child: child);
+      },
       home: const HomeScreen(),
       onGenerateRoute: AppRouter.onGenerateRoute,
     );

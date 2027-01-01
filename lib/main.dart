@@ -7,7 +7,7 @@ import 'core/services/service_providers.dart';
 import 'core/services/storage/local_storage_service.dart';
 
 /// نقطة تشغيل التطبيق.
-///
+///فقى
 /// الترتيب:
 /// 1. تهيئة روابط المنصة.
 /// 2. إنشاء التخزين المحلي وحقنه في الحاوية — كل قراءات ملف الطفل بعده

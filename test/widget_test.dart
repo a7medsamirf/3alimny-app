@@ -57,7 +57,7 @@ void main() {
     await tester.tap(find.text('يلا نبدأ').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('4 بطاقات'), findsOneWidget);
+    expect(find.text('عمود واحد'), findsOneWidget);
 
     // التبديل إلى "صعب" يغيّر ملخص القسم فورًا إلى 12 بطاقة.
     final Finder hardButton = find.text('صعب');
@@ -65,7 +65,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(hardButton);
     await tester.pumpAndSettle();
-    expect(find.text('12 بطاقة'), findsOneWidget);
+    expect(find.text('3 أعمدة'), findsOneWidget);
   });
 
   testWidgets('كل بطاقة قسم تفتح شاشتها عبر الراوتر',

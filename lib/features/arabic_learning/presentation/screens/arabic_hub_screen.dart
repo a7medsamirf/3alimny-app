@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/app/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/arabic_digits.dart';
 import '../../../../core/widgets/brutal.dart';
@@ -160,24 +161,52 @@ class _ArabicHubScreenState extends ConsumerState<ArabicHubScreen> {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  BrutalCard(
-                    color: AppColors.cream,
+                  BrutalButton(
+                    onPressed: () =>
+                        Navigator.of(context).pushNamed(AppRouter.journeyRoute),
+                    color: AppColors.grape,
+                    expand: true,
                     padding: const EdgeInsets.all(12),
                     child: Row(
                       children: <Widget>[
-                        const Text('🎨', style: TextStyle(fontSize: 18)),
-                        const SizedBox(width: 8),
+                        Container(
+                          width: 44,
+                          height: 44,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.paper,
+                            borderRadius: BorderRadius.circular(12),
+                            border:
+                                Border.all(color: AppColors.ink, width: 2.5),
+                          ),
+                          child: const Text('🗺️', style: TextStyle(fontSize: 20)),
+                        ),
+                        const SizedBox(width: 10),
                         const Expanded(
-                          child: Text(
-                            'الألوان والحيوانات جايين في التحديث اللي بعده.',
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.ink,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                'رحلتي',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppColors.ink,
+                                ),
+                              ),
+                              Text(
+                                'مسار من ١٠ مستويات بالترتيب — من الحروف للأرقام',
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0x9914224A),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Pill(text: 'قريبًا', background: AppColors.grape),
+                        const Icon(Icons.chevron_left_rounded,
+                            size: 18, color: AppColors.ink),
                       ],
                     ),
                   ),

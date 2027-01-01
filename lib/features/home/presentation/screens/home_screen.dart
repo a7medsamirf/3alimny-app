@@ -16,9 +16,9 @@ import '../../../../core/widgets/responsive.dart';
 import '../../../../core/widgets/welcome_child_dialog.dart';
 import '../../../child_profile/domain/models/child_profile.dart';
 import '../../../child_profile/presentation/providers/child_profile_provider.dart';
-import '../widgets/home_bottom_nav.dart';
+import '../providers/home_tab_provider.dart';
+import '../widgets/fun_tab_view.dart';
 import '../widgets/home_illustrations.dart';
-import '../widgets/parent_zone_sheet.dart';
 import '../widgets/path_card.dart';
 import '../widgets/rewards_views.dart';
 
@@ -34,7 +34,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _welcomeRequested = false;
-  int _selectedTab = 0;
 
   @override
   void initState() {
@@ -65,7 +64,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       message: 'للدخول إلى إعدادات الحساب والاشتراك، حل المسألة:',
     );
     if (!allowed || !mounted) return;
-    await ParentZoneSheet.show(context);
+    await Navigator.of(context).pushNamed(AppRouter.parentsRoute);
   }
 
   Future<void> _openSubscription() async {
@@ -91,6 +90,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final ChildProfile profile = ref.watch(childProfileProvider);
     final DifficultyConfig config = ref.watch(difficultyConfigProvider);
     final bool isSubscribed = ref.watch(isSubscribedProvider);
+    final int selectedTab = ref.watch(homeTabProvider);
     final List<AppModule> modules = appModules;
 
     return Scaffold(
@@ -111,7 +111,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 children: <Widget>[
                   _TopBar(onParentZone: _openParentZone),
                   const SizedBox(height: 12),
-                  if (_selectedTab == 0) ...<Widget>[
+                  if (selectedTab == 0) ...<Widget>[
                     _HeroCard(
                       profile: profile,
                       onStart: () => _openArabicSection('letters'),
@@ -183,7 +183,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
                     const SizedBox(height: 10),
                     const AdBannerSlot(),
-                  ] else if (_selectedTab == 1) ...<Widget>[
+                  ] else if (selectedTab == 1) ...<Widget>[
+                    FunTabView(
+                      onOpenGames: () =>
+                          Navigator.of(context).pushNamed('/games'),
+                    ),
+                  ] else if (selectedTab == 2) ...<Widget>[
                     RewardsTabView(
                       onStartLetters: () => _openArabicSection('letters'),
                     ),
@@ -197,10 +202,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: HomeBottomNav(
-        currentIndex: _selectedTab,
-        onChanged: (int index) => setState(() => _selectedTab = index),
       ),
     );
   }

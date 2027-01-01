@@ -63,3 +63,19 @@ class TtsAudioService implements AudioPort {
     }
   }
 }
+
+class FlutterTts {
+  Future<void> awaitSpeakCompletion(bool bool) async {}
+
+  Future<void> setSpeechRate(double d) async {}
+
+  Future<void> setPitch(double d) async {}
+
+  Future<void> setVolume(double d) async {}
+
+  Future<void> stop() async {}
+
+  Future<void> setLanguage(String language) async {}
+
+  Future<void> speak(String text) async {}
+}
