@@ -10,6 +10,7 @@ import 'package:kids_edu_app/core/services/service_providers.dart';
 import 'package:kids_edu_app/core/services/storage/local_storage_service.dart';
 import 'package:kids_edu_app/core/theme/app_theme.dart';
 import 'package:kids_edu_app/features/animals/presentation/screens/animals_screens.dart';
+import 'package:kids_edu_app/features/arabic_learning/domain/letter_images.dart';
 import 'package:kids_edu_app/features/arabic_learning/presentation/screens/arabic_hub_screen.dart';
 import 'package:kids_edu_app/features/arabic_learning/presentation/screens/arabic_letters_screen.dart';
 import 'package:kids_edu_app/features/arabic_learning/presentation/screens/arabic_madd_screen.dart';
@@ -116,6 +117,19 @@ void _phone(WidgetTester tester) {
     tester.view.resetPhysicalSize();
     tester.view.resetDevicePixelRatio();
   });
+}
+
+
+/// صور كلمات الحروف بتتحوّل لـui.Image بشكل async، فبروفة من غير تسخين
+/// بتطلع من غير الصور. بنسخّنها هنا قبل ما نلتقط البروفة.
+Future<void> _warmLetterImages(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    final BuildContext context = tester.element(find.byType(MaterialApp));
+    for (final String asset in letterImageAssets.values) {
+      await precacheImage(AssetImage(asset), context);
+    }
+  });
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -237,6 +251,7 @@ void main() {
       _wrap(container, const ArabicLettersScreen()),
     );
     await tester.pumpAndSettle();
+    await _warmLetterImages(tester);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/03-letters.png'),
@@ -250,11 +265,18 @@ void main() {
       _wrap(container, const LetterDetailScreen(index: 0)),
     );
     await tester.pumpAndSettle();
+    await _warmLetterImages(tester);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/03b-letter-detail.png'),
     );
   });
+
+
+
+
+
+
 
   testWidgets('golden: شاشة رقم', (WidgetTester tester) async {
     _phone(tester);

@@ -53,6 +53,7 @@ flutter:
     - assets/audio/ui/
     - assets/fonts/
     - assets/images/games/
+    - assets/images/letters/opt/
 
   fonts:
     - family: AppUI

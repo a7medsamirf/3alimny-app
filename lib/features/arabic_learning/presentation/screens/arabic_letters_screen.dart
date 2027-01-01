@@ -11,6 +11,7 @@ import '../../../../core/widgets/responsive.dart';
 import '../../../home/presentation/widgets/home_illustrations.dart';
 import '../../domain/arabic_content.dart';
 import '../providers/arabic_progress_provider.dart';
+import '../widgets/letter_art.dart';
 import '../widgets/letter_trace_sheet.dart';
 import '../widgets/letters_illustrations.dart';
 
@@ -833,10 +834,12 @@ class _LetterHeroCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: <Widget>[
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: Text(
-                            letter.emoji,
-                            style: const TextStyle(fontSize: 54, height: 1),
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: LetterArt(
+                            letterId: letter.id,
+                            emoji: letter.emoji,
+                            imageHeight: 128,
+                            emojiSize: 54,
                           ),
                         ),
                         const SizedBox(width: 10),
