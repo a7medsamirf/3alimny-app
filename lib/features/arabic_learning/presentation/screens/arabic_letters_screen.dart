@@ -186,7 +186,7 @@ class ArabicLettersScreen extends ConsumerWidget {
                             crossAxisCount: columns,
                             mainAxisSpacing: 13,
                             crossAxisSpacing: 10,
-                            childAspectRatio: 0.78,
+                            childAspectRatio: 0.56,
                           ),
                           itemBuilder: (BuildContext context, int index) {
                             final ArabicLetter letter = arabicLetters[index];
@@ -390,37 +390,35 @@ class _LetterTileState extends State<_LetterTile> {
                           fit: BoxFit.scaleDown,
                           child: OutlinedStickerText(
                             text: widget.letter.letter,
-                            fontSize: 38,
-                            strokeWidth: 4.5,
+                            fontSize: 40,
+                            strokeWidth: 4.8,
                           ),
                         ),
                       ),
                     ),
-                    // صف الصورة + الكلمة من اليمين إلى اليسار.
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          widget.letter.emoji,
-                          style: const TextStyle(fontSize: 15, height: 1),
-                        ),
-                        const SizedBox(width: 2),
-                        Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              widget.letter.word,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w900,
-                                color: wordColor,
-                                height: 1.1,
-                              ),
-                            ),
+                    // صورة الكلمة، وتحتها الكلمة نفسها.
+                    LetterArt(
+                      letterId: widget.letter.id,
+                      emoji: widget.letter.emoji,
+                      imageHeight: 32,
+                      emojiSize: 15,
+                    ),
+                    const SizedBox(height: 5),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          widget.letter.word,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w900,
+                            color: wordColor,
+                            height: 1.1,
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ],
                 ),
